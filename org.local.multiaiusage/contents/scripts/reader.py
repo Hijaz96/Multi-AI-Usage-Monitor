@@ -3,10 +3,23 @@ import subprocess
 import json
 import select
 import shutil
+import sys
+import os
 import time
 from pathlib import Path
 
 def codex_path():
+    if sys.platform == "darwin":
+        for candidate in (
+            "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+            "/Applications/Codex.app/Contents/Resources/codex",
+            "/opt/homebrew/bin/codex",
+            "/usr/local/bin/codex",
+            Path.home() / ".local/bin/codex",
+        ):
+            if Path(candidate).is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
+
     desktop = Path("/usr/lib/chatgpt/resources/codex")
     if desktop.is_file():
         return str(desktop)

@@ -12,6 +12,10 @@ from urllib.parse import urlsplit
 
 CODEX = "/usr/lib/chatgpt/resources/codex"
 
+if sys.platform == "darwin" and Path(__file__).with_name("reader.py").is_file():
+    from reader import codex_path
+    CODEX = codex_path()
+
 def emit(**kwargs):
     print(json.dumps(kwargs), flush=True)
 
@@ -81,6 +85,7 @@ def account():
         emit(
             status="connected" if acc else "disconnected",
             email=acc.get("email") or "",
+            plan=acc.get("planType") or "",
             type=acc.get("type") or ""
         )
     finally:
@@ -197,6 +202,16 @@ def main():
                 status="error",
                 message="Logout failed"
             )
+
+    elif mode == "login" and sys.platform == "darwin":
+        # The Mac CLI opens the browser itself. Keep OAuth output private.
+        try:
+            subprocess.run([CODEX, "login"], stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           check=True, timeout=300)
+            emit(status="success")
+        except (OSError, TypeError, subprocess.SubprocessError):
+            emit(status="error", message="Sign-in failed or timed out.")
 
     elif mode == "login":
         try:

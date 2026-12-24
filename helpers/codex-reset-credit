@@ -14,6 +14,9 @@ STATE_DIR = HOME / ".local/state/codex-usage-widget"
 LOCK_FILE = STATE_DIR / "reset.lock"
 PENDING_FILE = STATE_DIR / "pending-reset.json"
 CODEX = Path("/usr/lib/chatgpt/resources/codex")
+if sys.platform == "darwin" and Path(__file__).with_name("reader.py").is_file():
+    from reader import codex_path
+    CODEX = Path(codex_path() or "/")
 COOLDOWN_FILE = STATE_DIR / "reset-cooldown.json"
 COOLDOWN_SECONDS = 60 * 60
 

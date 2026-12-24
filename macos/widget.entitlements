@@ -1,0 +1,5 @@
+<plist version="1.0"><dict>
+<key>com.apple.security.app-sandbox</key><true/>
+<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+<array><string>/.local/state/multi-ai-monitor/usage.json</string></array>
+</dict></plist>

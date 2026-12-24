@@ -1,5 +1,24 @@
 # Multi-AI Usage Monitor v3.1.0
 
+## macOS desktop monitor
+
+Build on your Mac with Apple Command Line Tools (Swift and Python 3) and a signed-in Codex CLI. The reader checks ChatGPT and Codex app bundles, common Homebrew paths and PATH.
+
+```sh
+bash macos/build.sh
+open "build/Multi-AI Usage Monitor.app"
+```
+
+The menu bar shows remaining five-hour (5h) and weekly (W) quota plus available reset credits (↻). A dash means unavailable.
+
+Drag the header to move the panel. Click the yellow minus to minimize to the menu bar. Click the bar chart icon and choose Show / Hide Monitor to restore it. Choose 7 or 30 days for local token totals. The chart ends with today. Quotas and history refresh every five minutes by default. Open Settings from the menu bar or gear icon to choose 1, 5 or 15 minutes, preview Numbers, Bars or Rings, and select Theme, Cyan, Green or Amber. Save applies the changes. macOS schedules WidgetKit updates separately. Use the bar chart icon in the menu bar to show or hide the panel, keep it above other windows, refresh or quit.
+
+The app includes a medium WidgetKit extension. Right-click the desktop, choose Edit Widgets and search for Codex Usage. Keep the menu-bar app running for updates. macOS controls widget refresh timing. The extension reads only the latest percentages, credit count and timestamp from ~/.local/state/multi-ai-monitor/usage.json. Local ad-hoc builds may have limited gallery support.
+
+Choose Reset quota… in the menu bar or Reset… on the panel or widget to open a confirmation. Use 1 Credit requests a real reset on the current Codex account. Cancel leaves credits untouched. Open Account & Settings from the menu bar to check your Codex email and plan, refresh account status or sign in and out. Sign-out affects the shared Codex session immediately and requires confirmation. Account details are excluded from the widget snapshot. To keep the app outside the checkout, quit it and copy the built app to Applications.
+
+## Kubuntu / KDE Plasma 5
+
 <!-- SCREENSHOT_GALLERY_START -->
 ## Screenshots
 
