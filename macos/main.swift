@@ -165,6 +165,9 @@ struct Dashboard: View {
 
 class Delegate: NSObject, NSApplicationDelegate {
     let monitor = Monitor()
+    let placement = Placement()
+    let tile = NSPanel(contentRect: NSMakeRect(0, 0, 310, 168),
+                       styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
     let panel = NSPanel(contentRect: NSMakeRect(0, 0, 350, 360),
                         styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
     private var subscription: AnyCancellable?
@@ -179,7 +182,7 @@ class Delegate: NSObject, NSApplicationDelegate {
         panel.contentView = NSHostingView(rootView: Dashboard(reset: { [weak self] in self?.reset() }, settings: { [weak self] in self?.settings() }, minimize: { [weak self] in self?.panel.orderOut(nil) }, monitor: monitor))
         panel.center()
         panel.setFrameAutosaveName("UsagePanel")
-        panel.orderFrontRegardless()
+        // Keep the dashboard on demand when the desktop widget is in use.
         item.button?.image = NSImage(systemSymbolName: "chart.bar.fill", accessibilityDescription: "AI Usage")
         item.button?.imagePosition = .imageLeading
         let menu = NSMenu()
@@ -188,9 +191,10 @@ class Delegate: NSObject, NSApplicationDelegate {
         credits.target = self
         menu.addItem(.separator())
         subscription = monitor.$limits.sink { [weak self] limits in
-            if let limits {
+            if let limits, let plugins = Bundle.main.builtInPlugInsURL, FileManager.default.fileExists(atPath: plugins.appendingPathComponent("CodexQuota.appex").path) {
                 let usage = Usage(date: Date(), five: limits.five.map { Int($0.left.rounded()) },
-                                  weekly: limits.weekly.map { Int($0.left.rounded()) }, resets: limits.resets, preferences: self?.monitor.preferences)
+                                  weekly: limits.weekly.map { Int($0.left.rounded()) }, resets: limits.resets, preferences: self?.monitor.preferences,
+                                  shortReset: limits.five?.resetsAt, weekReset: limits.weekly?.resetsAt)
                 do {
                     try FileManager.default.createDirectory(at: Usage.file.deletingLastPathComponent(),
                         withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
@@ -215,8 +219,11 @@ class Delegate: NSObject, NSApplicationDelegate {
             self?.item.button?.title = " 5h \(short) · W \(week) · ↻ \(count)"
             self?.item.button?.toolTip = summary.title + "\n" + credits.title
         }
-        for (title, action) in [("Show / Hide Monitor", #selector(toggle)),
-                                ("Account & Settings…", #selector(settings)), ("Refresh", #selector(refresh)), ("Always on Top", #selector(pin(_:))),
+        #if !NATIVE_WIDGET
+        setupDesktop(menu)
+        #endif
+        for (title, action) in [("Show / Hide Dashboard", #selector(toggle)),
+                                ("Account & Settings…", #selector(settings)), ("Refresh", #selector(refresh)), ("Keep Dashboard on Top", #selector(pin(_:))),
                                 ("Quit Monitor", #selector(quit))] {
             menu.addItem(withTitle: title, action: action, keyEquivalent: "").target = self
         }

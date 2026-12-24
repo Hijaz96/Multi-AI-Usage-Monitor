@@ -22,30 +22,69 @@ struct Provider: TimelineProvider {
     }
 }
 
-@main
+struct QuotaView: View {
+    @Environment(\.widgetFamily) var family
+    let entry: Usage
+    var body: some View {
+        let prefs = entry.preferences ?? Preferences()
+        let small = family == .systemSmall
+        let large = family == .systemLarge
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text("Codex").font(.headline)
+                Spacer()
+                if !small { Text(entry.date, style: .time).foregroundStyle(.secondary) }
+                Link(destination: Usage.settingsURL) { Image(systemName: "gearshape").padding(3) }
+            }
+            Spacer(minLength: 0)
+            Meter(title: small ? "5h" : "5h left", value: entry.five, color: prefs.color, style: prefs.style)
+            Spacer(minLength: 0)
+            Meter(title: small ? "Week" : "Weekly left", value: entry.weekly, color: prefs.secondary, style: prefs.style)
+            Spacer(minLength: 0)
+            if large {
+                Divider()
+                Text("Next resets").font(.headline)
+                ForEach([0, 1], id: \.self) { index in
+                    HStack {
+                        Text(index == 0 ? "5 hours" : "Weekly")
+                        Spacer()
+                        if let time = index == 0 ? entry.shortReset : entry.weekReset {
+                            Text(Date(timeIntervalSince1970: time).formatted(.dateTime.weekday().hour().minute()))
+                        } else { Text("—") }
+                    }.padding(.vertical, 5)
+                }
+                Spacer(minLength: 0)
+            }
+            HStack {
+                if !small {
+                    Link(destination: Usage.showURL) { Label("Dashboard", systemImage: "chart.bar.fill") }
+                    Spacer()
+                }
+                Link(destination: Usage.resetURL) {
+                    Text("Reset… (\(entry.resets.map(String.init) ?? "—"))").bold()
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(.primary.opacity(0.1), in: Capsule())
+                }
+            }
+        }
+        .font(small ? .caption : .callout)
+        .containerBackground(.background, for: .widget)
+        .widgetURL(Usage.showURL)
+    }
+}
+
 struct QuotaWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "CodexQuota", provider: Provider()) { entry in
-            let prefs = entry.preferences ?? Preferences()
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text("Codex").font(.headline)
-                    Spacer()
-                    Link(destination: Usage.settingsURL) { Image(systemName: "gearshape").padding(4) }
-                    Text(entry.date, style: .time).foregroundStyle(.secondary)
-                }
-                Meter(title: "5h left", value: entry.five, color: prefs.color, style: prefs.style)
-                Meter(title: "Weekly left", value: entry.weekly, color: prefs.secondary, style: prefs.style)
-                Link(destination: Usage.resetURL) {
-                    Label("Reset… (\(entry.resets.map(String.init) ?? "—"))", systemImage: "arrow.clockwise")
-                        .bold().frame(maxWidth: .infinity).padding(.vertical, 4)
-                        .background(.primary.opacity(0.1), in: Capsule())
-                }
-            }.font(.caption).containerBackground(.background, for: .widget)
-            .widgetURL(URL(string: "multiaiusage://show"))
+            QuotaView(entry: entry)
         }
         .configurationDisplayName("Codex Usage")
-        .description("Remaining quotas and reset credits. Open the monitor to confirm a reset.")
-        .supportedFamilies([.systemMedium])
+        .description("Remaining quota and reset credits.")
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
+}
+
+@main
+struct MonitorWidgets: WidgetBundle {
+    var body: some Widget { QuotaWidget() }
 }

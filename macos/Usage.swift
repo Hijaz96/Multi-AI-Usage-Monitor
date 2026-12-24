@@ -4,6 +4,9 @@ struct Usage: Codable {
     let date: Date
     let five, weekly, resets: Int?
     var preferences: Preferences? = nil
+    var shortReset: Double? = nil
+    var weekReset: Double? = nil
+    static let showURL = URL(string: "multiaiusage://show")!
     static let file = URL(fileURLWithPath: String(cString: getpwuid(getuid()).pointee.pw_dir))
         .appendingPathComponent(".local/state/multi-ai-monitor/usage.json")
     static let settingsURL = URL(string: "multiaiusage://settings")!

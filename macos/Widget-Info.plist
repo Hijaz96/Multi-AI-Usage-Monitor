@@ -1,0 +1,15 @@
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.local.multiaiusage.quota</string>
+<key>CFBundleExecutable</key><string>CodexQuota</string>
+<key>CFBundleName</key><string>Codex Usage</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
+<key>DTPlatformName</key><string>macosx</string>
+<key>CFBundlePackageType</key><string>XPC!</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>1.1</string>
+<key>CFBundleDisplayName</key><string>Codex Usage</string>
+<key>NSExtension</key><dict>
+<key>NSExtensionPointIdentifier</key><string>com.apple.widgetkit-extension</string>
+</dict></dict></plist>

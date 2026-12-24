@@ -1,0 +1,50 @@
+name: MultiAI
+options:
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    PRODUCT_BUNDLE_IDENTIFIER: org.local.multiaiusage
+    CURRENT_PROJECT_VERSION: 4
+    MARKETING_VERSION: "1.1"
+targets:
+  Monitor:
+    type: application
+    platform: macOS
+    sources:
+      - main.swift
+      - Desktop.swift
+      - Placement.swift
+      - Settings.swift
+      - Usage.swift
+      - path: ../helpers/codex-widget-account
+        buildPhase: resources
+      - path: ../helpers/codex-reset-credit
+        buildPhase: resources
+      - path: ../org.local.multiaiusage/contents/scripts/reader.py
+        buildPhase: resources
+      - path: ../org.local.multiaiusage/contents/scripts/token-report-v3.py
+        buildPhase: resources
+    settings:
+      base:
+        INFOPLIST_FILE: Monitor-Info.plist
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) NATIVE_WIDGET"
+        ENABLE_APP_SANDBOX: NO
+    dependencies:
+      - target: CodexQuota
+        embed: true
+  CodexQuota:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Widget.swift
+      - Usage.swift
+    settings:
+      base:
+        INFOPLIST_FILE: Widget-Info.plist
+        CODE_SIGN_ENTITLEMENTS: widget.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: org.local.multiaiusage.quota
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
