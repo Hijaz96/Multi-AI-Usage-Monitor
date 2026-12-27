@@ -1,53 +1,124 @@
-# Multi-AI Usage Monitor v3.1.0
+# Multi-AI Usage Monitor
 
-## macOS desktop monitor
+Pantau baki kuota Codex untuk 5 jam dan seminggu, masa kuota diperbaharui, baki kredit reset serta penggunaan token untuk 7 atau 30 hari.
 
-### Install the Mac package
+## Pilih installer
 
-[Download Multi-AI Usage Monitor 1.1 for Mac](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/macos-v1.1/Multi-AI-Usage-Monitor-1.1.pkg) · [Release notes](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/tag/macos-v1.1)
+| Sistem | Muat turun terus | Panduan |
+| --- | --- | --- |
+| Kubuntu dengan KDE Plasma 5 dan Qt 5.15 | [Kubuntu 3.1.1 (.deb)](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/kubuntu-v3.1.1/multi-ai-usage-monitor_3.1.1_all.deb) | [Pasang di Kubuntu](#pasang-di-kubuntu) |
+| macOS Sonoma 14 atau lebih baharu, Intel dan Apple Silicon | [Mac 1.1 (.pkg)](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/macos-v1.1/Multi-AI-Usage-Monitor-1.1.pkg) | [Pasang di Mac](#pasang-di-mac) |
 
-On Apple silicon or Intel with macOS 14 or later, install Python 3.9+ and Codex CLI or a supported app that includes it. Check Python in Terminal with `python3 --version`. If Python is missing or older than 3.9, run `brew install python` with Homebrew, or run `open https://www.python.org/downloads/macos/` and install the macOS package. Check the version again in a new Terminal window.
+**Hanya nampak Source code di GitHub?** Versi lama `V3.1.0` hanya menyediakan kod sumber. Buka [Release Kubuntu](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/tag/kubuntu-v3.1.1) atau [Release Mac](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/tag/macos-v1.1), kembangkan **Assets** dan pilih fail **.deb** atau **.pkg**. Fail ZIP dan TAR.GZ untuk pengguna yang mahu membina aplikasi daripada kod sumber.
 
-Python runs the monitor’s helper scripts. Local token charts only need Python and existing session logs. Live quotas, account status and reset credits use Codex CLI. If Account & Settings detects the CLI bundled with ChatGPT or Codex, skip the separate CLI installation.
+## Pasang di Kubuntu
 
-Quit the monitor before upgrading. Double-click `Multi-AI-Usage-Monitor-1.1.pkg` and follow Installer. In Finder press Shift-Command-H, open Applications and launch Multi-AI Usage Monitor. The monitor starts automatically on subsequent logins.
+### 1. Semak versi KDE Plasma
 
-The local package is unsigned and has not been notarized. macOS may block installation. For a local source build, follow the commands below.
+Buka **System Settings → About this System** dan cari **KDE Plasma Version**. Pakej ini menyokong **Plasma 5** dengan Qt 5.15, termasuk Kubuntu 24.04. Jika tertera **Plasma 6**, hentikan pemasangan kerana versi itu belum disokong.
 
-To uninstall, quit the app and remove `~/Applications/Multi-AI Usage Monitor.app` and `~/Library/LaunchAgents/org.local.multiaiusage.login.plist`. Log out and back in.
+Jika pernah memasang melalui `install.sh`, salinan lama dalam folder pengguna akan diberi keutamaan. Sebelum beralih kepada .deb, tekan **Ctrl + H** dalam Dolphin untuk melihat folder tersembunyi. Sandarkan dan pindahkan folder `~/.local/share/plasma/plasmoids/org.local.multiaiusage` ke luar folder `plasmoids`.
 
-### Build from source
+### 2. Pasang fail .deb
 
-Run `bash macos/package.sh` to create and verify a universal installer under `build/`. Optional environment variables `SIGN_IDENTITY` and `INSTALLER_IDENTITY` select app and installer signing identities. Notarization is separate.
+1. [Muat turun installer Kubuntu](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/kubuntu-v3.1.1/multi-ai-usage-monitor_3.1.1_all.deb).
+2. Buka **Dolphin → Downloads** dan klik dua kali `multi-ai-usage-monitor_3.1.1_all.deb`.
+3. Pilih **Discover** atau pemasang pakej tempatan jika diminta.
+4. Klik **Install** dan masukkan kata laluan pengguna jika diminta. Pastikan internet tersedia supaya pengurus pakej boleh memasang Python dan komponen KDE yang diperlukan.
 
-Build on your Mac with Apple Command Line Tools (Swift and Python 3) and a signed-in Codex CLI. The reader checks ChatGPT and Codex app bundles, common Homebrew paths and PATH.
+<details>
+<summary>Jika fail dibuka sebagai arkib atau Discover gagal memasang</summary>
 
-```sh
-bash macos/build.sh
-open "build/Multi-AI Usage Monitor.app"
+Buka **Konsole** dalam folder yang mengandungi fail .deb dan jalankan arahan berikut.
+
+```bash
+sudo apt update
+sudo apt install ./multi-ai-usage-monitor_3.1.1_all.deb
 ```
 
-The menu bar shows remaining five-hour (5h) and weekly (W) quota plus available reset credits (↻). A dash means unavailable.
+</details>
 
-Drag the header to move the panel. Click the yellow minus to minimize to the menu bar. Click the bar chart icon and choose Show / Hide Dashboard to restore it. Choose 7 or 30 days for local token totals. The chart ends with today. Quotas and history refresh every five minutes by default. Open Settings from the menu bar or gear icon to choose 1, 5 or 15 minutes, preview Numbers, Bars or Rings, and select Theme, Cyan, Green or Amber. Save applies the changes. Use the bar chart icon in the menu bar to show or hide the panel, keep it above other windows, refresh or quit.
+### 3. Tambah widget pada desktop atau panel
 
-The monitor starts with a compact desktop tile behind normal windows. Drag the header to preview the snapped position, then release to place it. Click the pencil or choose Edit Widget from the menu bar. Pick Small, Medium or Large, or drag the bottom-right handle to preview a size. Click the checkmark to finish. The monitor saves the size and position locally. Its grid is independent of Apple widgets. Use Desktop Widget in the menu bar to hide or restore it. Click Dashboard for token history. Keep the menu-bar app running. This tile is managed by the app and does not appear in Edit Widgets.
+1. Klik kanan pada ruang kosong desktop dan pilih **Add Widgets…**. Jika pilihan itu tersembunyi, buka **Enter Edit Mode** dahulu.
+2. Cari **Multi-AI Usage Monitor** dan seret widget ke desktop atau panel.
+3. Pilih **Codex**, tetapkan selang kemas kini, gaya meter dan warna, kemudian klik **Finish setup**.
+4. Buka **Account & Controls** dan klik **Account Refresh**. Jika perlu, klik **Login** dan lengkapkan proses dalam pelayar.
 
-The desktop sizes are 164 × 164, 344 × 164 and 344 × 344 points. The tile uses your chosen accent when the desktop is active or you edit the tile. It turns monochrome when normal windows return after Show Desktop, even if Finder stays active, or when another app takes focus. Hovering does not change the colors.
+Jika widget belum tersenarai, log keluar daripada sesi Kubuntu dan log masuk semula. Jika kuota masih kosong, lihat [Sambungkan Codex](#sambungkan-codex).
 
-The experimental WidgetKit build (WIDGETKIT=1 bash macos/build.sh) is disabled by default because the extension crashed during registration on macOS 27. It shares only quota values, credits, reset times, update time and display preferences via ~/.local/state/multi-ai-monitor/usage.json.
+## Pasang di Mac
 
-For a signed WidgetKit test with full Xcode and XcodeGen, run `cd macos && xcodegen generate && open MultiAI.xcodeproj`. Choose the same development team for Monitor and CodexQuota, quit the standalone build, run Monitor and check Edit Widgets for Codex Usage. This configuration suppresses the standalone desktop tile. The signed build has not been verified.
+### 1. Semak macOS dan Python
 
-Choose Reset quota… in the menu bar or Reset… on the panel or widget to open a confirmation. Use 1 Credit requests a real reset on the current Codex account. Cancel leaves credits untouched. Open Account & Settings from the menu bar to check your Codex email and plan, refresh account status or sign in and out. Sign-out affects the shared Codex session immediately and requires confirmation. Account details are excluded from the widget snapshot. To keep the app outside the checkout, quit it and copy the built app to Applications.
+1. Buka ** → About This Mac**. Pastikan versi macOS ialah **14** atau lebih baharu.
+2. Tekan **Command + Space**, taip **Terminal** dan tekan **Return**.
+3. Jalankan arahan berikut.
 
-## Kubuntu / KDE Plasma 5
+```bash
+python3 --version
+```
 
-[Download the Kubuntu installer](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/kubuntu-v3.1.1/multi-ai-usage-monitor_3.1.1_all.deb) · [Release notes](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/tag/kubuntu-v3.1.1)
+Jika tertera **Python 3.9** atau lebih baharu, teruskan ke langkah 2. Jika Python belum tersedia, pilih salah satu cara ini.
 
-Open the .deb in Discover or the local package installer and click Install. Right-click the desktop, choose **Add Widgets** and search for **Multi-AI Usage Monitor**. Log out and back in if needed. This package targets Plasma 5 with Qt 5.15, including Kubuntu 24.04. Plasma 6 is unsupported.
+- **Tanpa Homebrew** — Buka [Python untuk macOS](https://www.python.org/downloads/macos/), muat turun pemasang Python 3 untuk macOS dan ikut arahan pemasangan.
+- **Dengan Homebrew** — Jalankan `brew install python` dalam Terminal.
 
-The system package installs under `/usr/share/plasma/plasmoids`. A previous install.sh copy in `~/.local/share/plasma/plasmoids/org.local.multiaiusage` overrides it. Back up and move that copy outside the plasmoids folder before switching. Remove the package with `sudo apt remove multi-ai-usage-monitor`. Build on Ubuntu with `bash kubuntu/package.sh`.
+Buka tetingkap Terminal baharu dan semak semula dengan `python3 --version`.
+
+### 2. Pasang fail .pkg
+
+1. Jika monitor sedang berjalan, klik ikon carta pada menu bar dan pilih **Quit Monitor**.
+2. [Muat turun installer Mac](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/macos-v1.1/Multi-AI-Usage-Monitor-1.1.pkg).
+3. Buka **Finder → Downloads** dan klik dua kali `Multi-AI-Usage-Monitor-1.1.pkg`.
+4. Klik **Continue**, pilih pemasangan untuk akaun sendiri jika diminta, kemudian klik **Install** dan **Close**.
+
+### Jika muncul amaran “Not Opened”
+
+Installer Mac 1.1 belum ditandatangani dengan Apple Developer ID dan belum melalui proses notarization Apple. macOS mungkin menyekatnya. Jika tiada amaran, teruskan ke langkah 3.
+
+1. Klik **Done** untuk menutup amaran dan menyimpan fail.
+2. Pastikan fail datang daripada Release Mac projek ini. Untuk menyemak fail dalam Downloads, jalankan arahan berikut.
+
+   ```bash
+   shasum -a 256 "$HOME/Downloads/Multi-AI-Usage-Monitor-1.1.pkg"
+   ```
+
+3. Bandingkan hasilnya dengan [SHA256SUMS.txt untuk Mac 1.1](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/macos-v1.1/SHA256SUMS.txt). Jika berbeza, hentikan pemasangan. Padanan hanya mengesahkan fail sama dengan keluaran projek. Ia tidak menjamin fail bebas perisian berbahaya.
+4. **Hanya jika anda mempercayai fail ini**, buka **System Settings → Privacy & Security**. Skrol ke **Security**, cari nama installer dan klik **Open Anyway**.
+5. Sahkan dengan Touch ID atau kata laluan Mac jika diminta. Klik **Open** dan sambung pemasangan.
+
+Rujuk [panduan keselamatan Apple](https://support.apple.com/en-us/102445). Jika macOS melaporkan perisian berbahaya atau fail rosak, hentikan pemasangan.
+
+### 3. Buka monitor buat kali pertama
+
+1. Buka **Finder** dan tekan **Shift + Command + H** untuk masuk ke folder pengguna.
+2. Buka **Applications → Multi-AI Usage Monitor**. Pemasang menyimpan aplikasi dalam `~/Applications` dan menetapkannya untuk dibuka setiap kali anda log masuk.
+3. Klik ikon carta pada menu bar dan pilih **Account & Settings** untuk menyemak akaun. Jika diminta, pilih **Sign in with ChatGPT**.
+4. Pastikan **Desktop Widget** ditanda pada menu bar. Aplikasi mengurus widget sendiri, jadi ia tidak muncul dalam galeri **Edit Widgets** Apple.
+
+Klik pensel untuk memilih **Small**, **Medium** atau **Large**. Seret bahagian atas widget untuk memindahkannya. Klik **Dashboard** untuk melihat sejarah token. Butang **−** menyembunyikan dashboard. Pilih **Show / Hide Dashboard** untuk membukanya semula.
+
+Dalam **Account & Settings**, pilih selang kemas kini 1, 5 atau 15 minit (lalai 5 minit), gaya **Numbers**, **Bars** atau **Rings**, dan warna pilihan. Klik **Save**. Widget bertukar kelabu apabila aplikasi lain aktif. Biarkan monitor berjalan di menu bar untuk terus menerima kemas kini.
+
+## Sambungkan Codex
+
+Jika kuota sudah dipaparkan, sambungan sudah berfungsi. **Codex CLI** diperlukan untuk mendapatkan baki kuota, menyemak akaun dan menggunakan kredit reset. Graf token hanya memerlukan Python dan rekod sesi tempatan dalam `~/.codex/sessions`.
+
+1. Jika monitor mengesan CLI yang disertakan dengan aplikasi ChatGPT atau Codex, gunakan akaun sedia ada.
+2. Jika tertera **Codex CLI not found**, ikut [panduan pemasangan Codex CLI oleh OpenAI](https://developers.openai.com/codex/cli/). Pastikan CLI boleh dicapai daripada aplikasi desktop.
+3. Untuk CLI yang dipasang berasingan, buka Terminal atau Konsole dan jalankan `codex login`. Lengkapkan log masuk dalam pelayar.
+4. Pilih **Refresh** pada Mac atau **Account Refresh** pada Kubuntu. Pada menu bar Mac, **5h** ialah baki kuota lima jam, **W** ialah baki mingguan dan **↻** ialah bilangan kredit reset. Simbol **—** bermaksud data belum tersedia.
+
+> **Penting** — Mengesahkan **Reset** boleh menggunakan satu kredit sebenar. Gunakan **Refresh** jika anda hanya mahu mengemas kini paparan. Log keluar daripada Codex juga boleh menjejaskan sesi di VS Code. Jangan kongsi folder `~/.codex` atau maklumat log masuk.
+
+## Nyahpasang
+
+- **Kubuntu (.deb)** — Jalankan `sudo apt remove multi-ai-usage-monitor` dalam Konsole.
+- **Mac (.pkg)** — Pilih **Quit Monitor**. Dalam Finder, tekan **Shift + Command + G** dan masukkan setiap laluan di bawah satu demi satu. Pindahkan kedua-dua item ke Trash, kemudian log keluar dan log masuk semula.
+
+  - `~/Applications/Multi-AI Usage Monitor.app`
+  - `~/Library/LaunchAgents/org.local.multiaiusage.login.plist`
 
 <!-- SCREENSHOT_GALLERY_START -->
 ## Screenshots
@@ -79,23 +150,24 @@ See Multi-AI Usage Monitor in action on KDE Plasma 5.
 > Screenshots show example quota and token usage values. Claude and Custom API options are marked as coming soon.
 <!-- SCREENSHOT_GALLERY_END -->
 
+## Developer notes
 
-KDE Plasma 5 widget for Codex account quota and local token analytics.
+### Build from source
 
-## Features
-- Adaptive desktop layouts (XS, Small, Medium, Large)
-- Compact panel widget with click-to-open report
-- 5-hour and weekly remaining quota display
-- 7/30-day local token usage chart
-- Account status, login/logout and reset-credit confirmation
+Run `bash macos/package.sh` to create and verify a universal installer under `build/`. Optional environment variables `SIGN_IDENTITY` and `INSTALLER_IDENTITY` select app and installer signing identities. Notarization is separate.
 
-## Requirements
-- KDE Plasma 5 with `PlasmaCore 2.0` and QtQuick Controls 2
-- Python 3
-- Codex CLI for account features. The .deb checks the ChatGPT Desktop path, local npm, ~/.local/bin, /snap/bin and PATH.
-- Existing Codex session JSONL files under `~/.codex/sessions` for token history
+Build on your Mac with Apple Command Line Tools (Swift and Python 3) and a signed-in Codex CLI. The reader checks ChatGPT and Codex app bundles, common Homebrew paths and PATH.
 
-## Alternative per-user install
+```sh
+bash macos/build.sh
+open "build/Multi-AI Usage Monitor.app"
+```
+
+The experimental WidgetKit build (WIDGETKIT=1 bash macos/build.sh) is disabled by default because the extension crashed during registration on macOS 27. It shares only quota values, credits, reset times, update time and display preferences via ~/.local/state/multi-ai-monitor/usage.json.
+
+For a signed WidgetKit test with full Xcode and XcodeGen, run `cd macos && xcodegen generate && open MultiAI.xcodeproj`. Choose the same development team for Monitor and CodexQuota, quit the standalone build, run Monitor and check Edit Widgets for Codex Usage. This configuration suppresses the standalone desktop tile. The signed build has not been verified.
+
+### Kubuntu only — alternative per-user install
 Extract the release and run `bash install.sh` from its directory.
 The installer backs up an existing widget, installs required helper scripts and
 replaces the original developer-specific `/home/uitm/` QML paths with your home directory.
@@ -104,12 +176,6 @@ replaces the original developer-specific `/home/uitm/` QML paths with your home 
 CLI location is currently specific to the ChatGPT Desktop Linux environment;
 other distributions or CLI installs may require modifying the helper scripts.
 Restart Plasma to reload the widget if necessary.
-
-## Privacy and caution
-Token report scans local JSONL session files but uses only token metadata.
-Do not upload your `~/.codex` directory, account credentials or local state.
-The Reset Credit action can consume a real credit; use only intentionally.
-Login/logout may affect the shared Codex authentication session.
 
 ## License
 No license has been selected yet. Do not assume open-source reuse rights
