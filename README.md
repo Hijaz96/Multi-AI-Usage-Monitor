@@ -43,6 +43,12 @@ Choose Reset quota… in the menu bar or Reset… on the panel or widget to open
 
 ## Kubuntu / KDE Plasma 5
 
+[Download the Kubuntu installer](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/kubuntu-v3.1.1/multi-ai-usage-monitor_3.1.1_all.deb) · [Release notes](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/tag/kubuntu-v3.1.1)
+
+Open the .deb in Discover or the local package installer and click Install. Right-click the desktop, choose **Add Widgets** and search for **Multi-AI Usage Monitor**. Log out and back in if needed. This package targets Plasma 5 with Qt 5.15, including Kubuntu 24.04. Plasma 6 is unsupported.
+
+The system package installs under `/usr/share/plasma/plasmoids`. A previous install.sh copy in `~/.local/share/plasma/plasmoids/org.local.multiaiusage` overrides it. Back up and move that copy outside the plasmoids folder before switching. Remove the package with `sudo apt remove multi-ai-usage-monitor`. Build on Ubuntu with `bash kubuntu/package.sh`.
+
 <!-- SCREENSHOT_GALLERY_START -->
 ## Screenshots
 
@@ -86,10 +92,10 @@ KDE Plasma 5 widget for Codex account quota and local token analytics.
 ## Requirements
 - KDE Plasma 5 with `PlasmaCore 2.0` and QtQuick Controls 2
 - Python 3
-- ChatGPT Desktop Codex CLI at `/usr/lib/chatgpt/resources/codex` for account and reset helpers
+- Codex CLI for account features. The .deb checks the ChatGPT Desktop path, local npm, ~/.local/bin, /snap/bin and PATH.
 - Existing Codex session JSONL files under `~/.codex/sessions` for token history
 
-## Install
+## Alternative per-user install
 Extract the release and run `bash install.sh` from its directory.
 The installer backs up an existing widget, installs required helper scripts and
 replaces the original developer-specific `/home/uitm/` QML paths with your home directory.

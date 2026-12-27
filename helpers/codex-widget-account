@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 CODEX = "/usr/lib/chatgpt/resources/codex"
 
-if sys.platform == "darwin" and Path(__file__).with_name("reader.py").is_file():
+if (sys.platform == "darwin" or Path(__file__).parent.name == "scripts") and Path(__file__).with_name("reader.py").is_file():
     from reader import codex_path
     CODEX = codex_path()
 

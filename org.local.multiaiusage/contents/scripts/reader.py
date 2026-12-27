@@ -28,6 +28,9 @@ def codex_path():
     if local.is_file():
         return str(local)
 
+    for candidate in (Path.home() / ".local/bin/codex", Path("/snap/bin/codex")):
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return str(candidate)
     return shutil.which("codex")
 
 def logged_in(executable):
