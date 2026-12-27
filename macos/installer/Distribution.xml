@@ -1,0 +1,13 @@
+<installer-gui-script minSpecVersion="2">
+    <title>Multi-AI Usage Monitor</title>
+    <welcome file="Welcome.txt" mime-type="text/plain"/>
+    <conclusion file="Finish.txt" mime-type="text/plain"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+    <volume-check><allowed-os-versions><os-version min="14.0"/></allowed-os-versions></volume-check>
+    <choices-outline><line choice="monitor"/></choices-outline>
+    <choice id="monitor" visible="false" title="Multi-AI Usage Monitor">
+        <pkg-ref id="org.local.multiaiusage.installer"/>
+    </choice>
+    <pkg-ref id="org.local.multiaiusage.installer" auth="none">Monitor.pkg</pkg-ref>
+</installer-gui-script>

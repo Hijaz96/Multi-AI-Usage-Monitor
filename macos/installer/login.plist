@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>Label</key><string>org.local.multiaiusage.login</string>
+<key>ProgramArguments</key><array>
+<string>/bin/sh</string><string>-c</string>
+<string>exec /usr/bin/open -g "$HOME/Applications/Multi-AI Usage Monitor.app"</string>
+</array>
+<key>RunAtLoad</key><true/>
+<key>LimitLoadToSessionType</key><string>Aqua</string>
+</dict></plist>

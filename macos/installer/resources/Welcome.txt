@@ -1,0 +1,28 @@
+Multi-AI Usage Monitor
+
+See your remaining Codex quota in the menu bar and on your desktop.
+
+Before you install
+
+• Use macOS Sonoma 14 or later on Apple silicon or Intel.
+• Quit the monitor before updating.
+
+1. Check Python in Terminal
+
+    python3 --version
+
+If you have Python 3.9 or later, skip to step 2. Otherwise, if you already use Homebrew, run:
+
+    brew install python
+
+Without Homebrew, open the official download page:
+
+    open https://www.python.org/downloads/macos/
+
+Download and run the Python 3 macOS installer. Open a new Terminal window and check python3 --version again.
+
+2. Connect Codex
+
+The monitor uses Codex CLI to read your account, remaining quota and reset credits. Check Account & Settings after launch. If your ChatGPT or Codex app includes a detected CLI, no separate CLI installation is needed. Local charts need Python and existing Codex session files only.
+
+This package installs the monitor in your home Applications folder and enables launch at login. It does not install Python or Codex.

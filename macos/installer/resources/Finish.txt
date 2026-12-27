@@ -1,0 +1,12 @@
+Open your monitor
+
+In Finder, press Shift-Command-H, open Applications and double-click Multi-AI Usage Monitor. It will open automatically at your next login.
+
+Click the chart icon in the menu bar and choose Account & Settings to check your Codex connection. Use Desktop Widget to show or hide the tile.
+
+To uninstall, quit the monitor and move these two items in your home folder to the Trash.
+
+Applications/Multi-AI Usage Monitor.app
+Library/LaunchAgents/org.local.multiaiusage.login.plist
+
+Log out and back in to unload the login item.

@@ -2,6 +2,24 @@
 
 ## macOS desktop monitor
 
+### Install the Mac package
+
+[Download Multi-AI Usage Monitor 1.1 for Mac](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/download/macos-v1.1/Multi-AI-Usage-Monitor-1.1.pkg) · [Release notes](https://github.com/Hijaz96/Multi-AI-Usage-Monitor/releases/tag/macos-v1.1)
+
+On Apple silicon or Intel with macOS 14 or later, install Python 3.9+ and Codex CLI or a supported app that includes it. Check Python in Terminal with `python3 --version`. If Python is missing or older than 3.9, run `brew install python` with Homebrew, or run `open https://www.python.org/downloads/macos/` and install the macOS package. Check the version again in a new Terminal window.
+
+Python runs the monitor’s helper scripts. Local token charts only need Python and existing session logs. Live quotas, account status and reset credits use Codex CLI. If Account & Settings detects the CLI bundled with ChatGPT or Codex, skip the separate CLI installation.
+
+Quit the monitor before upgrading. Double-click `Multi-AI-Usage-Monitor-1.1.pkg` and follow Installer. In Finder press Shift-Command-H, open Applications and launch Multi-AI Usage Monitor. The monitor starts automatically on subsequent logins.
+
+The local package is unsigned and has not been notarized. macOS may block installation. For a local source build, follow the commands below.
+
+To uninstall, quit the app and remove `~/Applications/Multi-AI Usage Monitor.app` and `~/Library/LaunchAgents/org.local.multiaiusage.login.plist`. Log out and back in.
+
+### Build from source
+
+Run `bash macos/package.sh` to create and verify a universal installer under `build/`. Optional environment variables `SIGN_IDENTITY` and `INSTALLER_IDENTITY` select app and installer signing identities. Notarization is separate.
+
 Build on your Mac with Apple Command Line Tools (Swift and Python 3) and a signed-in Codex CLI. The reader checks ChatGPT and Codex app bundles, common Homebrew paths and PATH.
 
 ```sh

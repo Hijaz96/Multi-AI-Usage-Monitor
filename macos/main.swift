@@ -29,7 +29,10 @@ struct Report: Decodable {
 func read<T: Decodable>(_ script: String, _ args: [String] = []) -> T? {
     let task = Process()
     let pipe = Pipe()
-    task.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+    let python = ["/opt/homebrew/bin/python3", "/usr/local/bin/python3", "/usr/bin/python3"]
+        .first(where: FileManager.default.isExecutableFile(atPath:))
+    guard let python else { return nil }
+    task.executableURL = URL(fileURLWithPath: python)
     task.arguments = ["-B", Bundle.main.resourceURL!.appendingPathComponent(script).path] + args
     task.standardOutput = pipe
     do {

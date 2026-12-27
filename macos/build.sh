@@ -3,7 +3,15 @@ set -eu
 cd "$(dirname "$0")/.."
 app="build/Multi-AI Usage Monitor.app/Contents"
 mkdir -p "$app/MacOS" "$app/Resources"
-swiftc -module-cache-path "$PWD/build/modules" macos/main.swift macos/Desktop.swift macos/Placement.swift macos/Settings.swift macos/Usage.swift -o "$app/MacOS/Monitor"
+sources=(macos/{main,Desktop,Placement,Settings,Usage}.swift)
+if [[ "${UNIVERSAL:-0}" == 1 ]]; then
+    for arch in arm64 x86_64; do
+        swiftc -target "$arch-apple-macosx14.0" -module-cache-path "$PWD/build/modules"             "${sources[@]}" -o "build/Monitor-$arch"
+    done
+    lipo -create build/Monitor-arm64 build/Monitor-x86_64 -output "$app/MacOS/Monitor"
+else
+    swiftc -module-cache-path "$PWD/build/modules" "${sources[@]}" -o "$app/MacOS/Monitor"
+fi
 cp org.local.multiaiusage/contents/scripts/{reader,token-report-v3}.py "$app/Resources/"
 cp helpers/codex-widget-account helpers/codex-reset-credit "$app/Resources/"
 widget="$app/PlugIns/CodexQuota.appex"
